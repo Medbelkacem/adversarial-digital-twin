@@ -13,9 +13,11 @@
 
 | Member | Role | Background | Contact |
 |---|---|---|---|
-| **Guezouli Aymen** | *[ROLE]* | *[Degree / speciality / relevant experience]* | *[email]* |
-| **Laouar Mounia** | *[ROLE]* | *[Degree / speciality / relevant experience]* | m.laouar@univ-batna2.dz |
-| **Chelihi Mohamed Belkacem** | *[ROLE]* | *[Degree / speciality / relevant experience]* | *[email]* |
+| **Guezouli Aymen** | **Design — UI/UX** | *[Degree / speciality / relevant experience]* | *[email]* |
+| **Laouar Mounia** | **Technical — physics & machine learning** | *[Degree / speciality / relevant experience]* | m.laouar@univ-batna2.dz |
+| **Chelihi Mohamed Belkacem** | **Technical — engineering & platform** | *[Degree / speciality / relevant experience]* | *[email]* |
+
+Three complementary roles: one owns **how the machine fails and how a model learns it**, one owns **how it ships as working software**, one owns **how a human understands it**. That last role is not cosmetic here — an industrial diagnosis is only actionable if a maintenance technician can read it, which is why the explainable-AI output and the live 3D twin are product features rather than decoration.
 
 ---
 
@@ -25,11 +27,11 @@ The project decomposes cleanly into three workstreams that mirror its architectu
 
 | Workstream | Scope | Codebase ownership | Owner |
 |---|---|---|---|
-| **A · Physics & Simulation** | Rotor dynamics, bearing kinematics, gear meshing, cavitation modelling; the 10 failure modes and their governing equations; domain randomisation; validation of fault-frequency correctness | `backend/app/twin/`, `backend/app/datagen/`, `backend/app/features/` | *[NAME]* |
-| **B · Machine Learning & Data** | The 13-model training zoo; feature engineering and train/inference parity; prognostics (RUL) and risk scoring; sim-to-real validation and the synthetic/real/hybrid benchmark; model export | `backend/app/ml/`, `backend/app/services/`, `scripts/` | *[NAME]* |
-| **C · Platform & Product** | FastAPI service layer, REST + WebSocket API, multi-tenant data model, auth/roles/audit; the Next.js + Three.js dashboard; demo resilience engineering; deployment and containerisation | `backend/app/api/`, `backend/app/db/`, `frontend/`, `docker-compose.yml` | *[NAME]* |
+| **A · Physics & Machine Learning** | Rotor dynamics, bearing kinematics, gear meshing and cavitation modelling; the 10 failure modes and their governing equations; domain randomisation; the 13-model training zoo; feature engineering and train/inference parity; prognostics (RUL) and risk scoring; the synthetic/real/hybrid validation benchmark | `backend/app/twin/`, `backend/app/datagen/`, `backend/app/features/`, `backend/app/ml/` | **Laouar Mounia** |
+| **B · Engineering & Platform** | FastAPI service layer, REST + WebSocket API, multi-tenant data model, auth/roles/audit logging; model export and registry; deployment, containerisation and demo resilience engineering; test suite | `backend/app/api/`, `backend/app/db/`, `backend/app/services/`, `scripts/`, `docker-compose.yml` | **Chelihi Mohamed Belkacem** |
+| **C · Design & User Experience** | Interface design and the dark glassmorphism visual system; the Next.js dashboard and live 3D twin visualisation; signal/spectrogram viewers; making the AI diagnosis legible to a maintenance technician; demo choreography and presentation design | `frontend/` | **Guezouli Aymen** |
 
-**Shared across all three:** business modelling and market research, the jury demo choreography, documentation, and testing.
+**Shared across all three:** business modelling and market research, documentation, and testing.
 
 > *Tip for the jury presentation:* whoever owns each stream should be the one who answers questions on it. Judges consistently reward a team that can each defend their own layer over one where a single person answers everything.
 
@@ -104,12 +106,12 @@ Honest about gaps — a team that knows what it lacks reads as more credible tha
 Paste-ready for the team slide(s) of the pitch deck:
 
 **Slide — The Team**
-> Three engineers from Université de Batna 2 combining **reliability engineering**, **machine learning**, and **platform engineering**.
-> - **Guezouli Aymen** — *[role]*
-> - **Laouar Mounia** — *[role]*
-> - **Chelihi Mohamed Belkacem** — *[role]*
+> Three from Université de Batna 2, covering the full path from failure physics to a screen a technician can act on.
+> - **Laouar Mounia** — Physics & Machine Learning
+> - **Chelihi Mohamed Belkacem** — Engineering & Platform
+> - **Guezouli Aymen** — Design & User Experience
 >
-> *Speaker note:* Do not read the names off the slide — the audience can read. Instead say what the **combination** makes possible: "One of us knows why bearings fail, one knows how to make a model learn it, one knows how to ship it as a product. That's why this exists as a working platform and not a research notebook."
+> *Speaker note:* Do not read the names off the slide — the audience can read. Say what the **combination** makes possible: "One of us knows how machines fail and how to make a model learn it. One knows how to turn that into software that actually runs. One knows how to make the answer legible to the technician who has to act on it. That's why this is a working platform and not a research notebook." If the jury skews technical, add: the design role is why the diagnosis comes out as *what / why / do* instead of a confidence score.
 
 **Slide — Progress**
 > Built and verified: 10 failure modes · 5 machine classes · 13-model zoo · 15 passing tests · sub-10-second live demo · synthetic-only **0.909** vs real-only **0.773** vs hybrid **1.000**.

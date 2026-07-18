@@ -222,11 +222,11 @@ Full 24-month detail: `ROADMAP.md`.
 
 | Member | Role | Focus |
 |---|---|---|
-| **Guezouli Aymen** | *[ROLE — to be confirmed]* | *[PLACEHOLDER — contribution area]* |
-| **Laouar Mounia** | *[ROLE — to be confirmed]* | *[PLACEHOLDER — contribution area]* |
-| **Chelihi Mohamed Belkacem** | *[ROLE — to be confirmed]* | *[PLACEHOLDER — contribution area]* |
+| **Laouar Mounia** | Technical — Physics & Machine Learning | Digital-twin physics, failure-mode modelling, the 13-model training zoo, sim-to-real validation |
+| **Chelihi Mohamed Belkacem** | Technical — Engineering & Platform | FastAPI service layer, REST/WebSocket API, multi-tenant data model, deployment and test suite |
+| **Guezouli Aymen** | Design — UI/UX | Interface and visual system, the Next.js dashboard and live 3D twin, making the AI diagnosis legible to a technician |
 
-Université de Batna 2 — combining reliability engineering, machine-learning, and platform-engineering backgrounds. Full team presentation, division of work, and hiring plan: `TEAM.md`.
+Université de Batna 2. Three complementary roles covering the full path from failure physics to a screen a maintenance technician can act on — which is why this exists as a working platform rather than a research notebook. Full team presentation, division of work, and hiring plan: `TEAM.md`.
 
 ---
 
