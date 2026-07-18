@@ -17,7 +17,7 @@ Predictive maintenance (PdM) has a structural contradiction at its core: supervi
 
 **Adversarial Digital Twin (ADT)** removes the bottleneck instead of optimising around it. We simulate rotating machinery from first principles — rotor dynamics, bearing kinematics, gear meshing, fluid cavitation — inject physically-correct failures at any severity, and generate unlimited labelled training data. Fault-detection models are then trained, benchmarked, and exported **before a single real machine has ever broken**.
 
-This is not a concept sketch. It is a **working, tested, end-to-end platform**: a FastAPI physics-and-ML backend (15 passing tests), a Next.js 3D dashboard, 10 failure modes, a 13-model training zoo, real-dataset validation, multi-tenant SaaS scaffolding, and a **sub-10-second live demo** that runs the entire pipeline on stage.
+This is not a concept sketch. It is a **working, tested, end-to-end platform**: a FastAPI physics-and-ML backend (15 passing tests), a Next.js 3D dashboard, 10 failure modes, a 12-model training zoo, real-dataset validation, multi-tenant SaaS scaffolding, and a **sub-10-second live demo** that runs the entire pipeline on stage.
 
 **The headline result — measured on this repository, reproducible via `POST /api/v1/validation/compare`:**
 
@@ -68,7 +68,7 @@ ADT is an end-to-end platform built in four layers:
 |---|---|
 | **1 · Digital Twin Simulation** | Physics models of rotor dynamics, bearing kinematics, gear meshing and cavitation across 5 machine classes — with true fault frequencies (BPFO/BPFI/BSF/FTF), gear-mesh frequencies, 1× imbalance, 2× misalignment, SDOF resonance ringing, broadband cavitation. |
 | **2 · Synthetic Data Generator** | Labelled vibration / acoustic / thermal signals across **10 failure modes** × severity × speed × load, with domain randomisation (sensor noise, thermal drift, ageing, speed variation, sampling jitter, dropouts, offset). Full feature stack: FFT, spectrogram, wavelet scalogram, MFCC, envelope spectrum. Exports CSV / Parquet / NPZ. |
-| **3 · AI Training Engine** | Trains and benchmarks a **13-model zoo** (RandomForest, ExtraTrees, GradientBoosting, XGBoost, LightGBM, MLP, 1D-CNN, LSTM, Transformer, TCN, AutoEncoder, Isolation Forest, One-Class SVM) with full metrics, experiment tracking, and ONNX / TorchScript export. |
+| **3 · AI Training Engine** | Trains and benchmarks a **12-model zoo** — 5 classical (RandomForest, ExtraTrees, GradientBoosting, LogisticRegression, MLP), 2 anomaly-detection (Isolation Forest, One-Class SVM) and 5 deep (1D-CNN, LSTM, Transformer, TCN, AutoEncoder) — with full metrics, experiment tracking, and ONNX / TorchScript export. The 7 classical and anomaly models run on core dependencies alone; the 5 deep models require optional PyTorch. |
 | **4 · Real Machine Validation** | Ingests real recordings (CSV / WAV / TXT / MAT — CWRU, Paderborn, IMS, MIMII, or customer data) and compares synthetic-only vs real-only vs hybrid training head-to-head, quantifying the sim-to-real gap honestly. |
 
 On top sits a **futuristic Next.js + Three.js dashboard** with live 3D twin visualisation, real-time vibration/FFT/spectrogram viewers, training and inference dashboards, an explainable-AI maintenance assistant, and multi-tenant SaaS scaffolding (auth, roles, projects, versioning, audit logs, REST + WebSocket API).
@@ -173,7 +173,7 @@ Credibility requires stating what is *not* yet done:
 
 | **Key Resources** | **Channels** |
 |---|---|
-| Proprietary physics-simulation IP and validated fault-signature library · The 13-model benchmarking pipeline · CWRU/Paderborn/IMS/MIMII validation infrastructure and results · Founding team's combined mechanical/vibration-physics + ML expertise · Open-core community and its contributed machine templates | Direct SaaS sign-up (Community/Team) · Enterprise direct sales + solutions engineering · OEM embedded/reseller channel *(distribution multiplier)* · Open-source community — GitHub, technical content, conference talks — for inbound top-of-funnel · University and research partnerships for credibility and talent |
+| Proprietary physics-simulation IP and validated fault-signature library · The 12-model benchmarking pipeline · CWRU/Paderborn/IMS/MIMII validation infrastructure and results · Founding team's combined mechanical/vibration-physics + ML expertise · Open-core community and its contributed machine templates | Direct SaaS sign-up (Community/Team) · Enterprise direct sales + solutions engineering · OEM embedded/reseller channel *(distribution multiplier)* · Open-source community — GitHub, technical content, conference talks — for inbound top-of-funnel · University and research partnerships for credibility and talent |
 
 | **Cost Structure** | **Revenue Streams** |
 |---|---|
@@ -222,7 +222,7 @@ Full 24-month detail: `ROADMAP.md`.
 
 | Member | Role | Focus |
 |---|---|---|
-| **Laouar Mounia** | Technical — Physics & Machine Learning | Digital-twin physics, failure-mode modelling, the 13-model training zoo, sim-to-real validation |
+| **Laouar Mounia** | Technical — Physics & Machine Learning | Digital-twin physics, failure-mode modelling, the 12-model training zoo, sim-to-real validation |
 | **Chelihi Mohamed Belkacem** | Technical — Engineering & Platform | FastAPI service layer, REST/WebSocket API, multi-tenant data model, deployment and test suite |
 | **Guezouli Aymen** | Design — UI/UX | Interface and visual system, the Next.js dashboard and live 3D twin, making the AI diagnosis legible to a technician |
 

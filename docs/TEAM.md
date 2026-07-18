@@ -27,7 +27,7 @@ The project decomposes cleanly into three workstreams that mirror its architectu
 
 | Workstream | Scope | Codebase ownership | Owner |
 |---|---|---|---|
-| **A · Physics & Machine Learning** | Rotor dynamics, bearing kinematics, gear meshing and cavitation modelling; the 10 failure modes and their governing equations; domain randomisation; the 13-model training zoo; feature engineering and train/inference parity; prognostics (RUL) and risk scoring; the synthetic/real/hybrid validation benchmark | `backend/app/twin/`, `backend/app/datagen/`, `backend/app/features/`, `backend/app/ml/` | **Laouar Mounia** |
+| **A · Physics & Machine Learning** | Rotor dynamics, bearing kinematics, gear meshing and cavitation modelling; the 10 failure modes and their governing equations; domain randomisation; the 12-model training zoo; feature engineering and train/inference parity; prognostics (RUL) and risk scoring; the synthetic/real/hybrid validation benchmark | `backend/app/twin/`, `backend/app/datagen/`, `backend/app/features/`, `backend/app/ml/` | **Laouar Mounia** |
 | **B · Engineering & Platform** | FastAPI service layer, REST + WebSocket API, multi-tenant data model, auth/roles/audit logging; model export and registry; deployment, containerisation and demo resilience engineering; test suite | `backend/app/api/`, `backend/app/db/`, `backend/app/services/`, `scripts/`, `docker-compose.yml` | **Chelihi Mohamed Belkacem** |
 | **C · Design & User Experience** | Interface design and the dark glassmorphism visual system; the Next.js dashboard and live 3D twin visualisation; signal/spectrogram viewers; making the AI diagnosis legible to a maintenance technician; demo choreography and presentation design | `frontend/` | **Guezouli Aymen** |
 
@@ -43,7 +43,7 @@ The project decomposes cleanly into three workstreams that mirror its architectu
 
 - *Reliability / maintenance engineering grounding — the team understands the industrial problem from the maintenance side, not just as an ML exercise. This is the credibility differentiator: most teams attacking predictive maintenance have ML skills but no feel for why failure data is actually missing.*
 - *Rotating-machinery and vibration-analysis knowledge — the physics in this project is textbook-correct because someone on the team knows the textbook.*
-- *Machine-learning and signal-processing capability — feature engineering across FFT, wavelet, MFCC and envelope domains, and a 13-model benchmarking pipeline.*
+- *Machine-learning and signal-processing capability — feature engineering across FFT, wavelet, MFCC and envelope domains, and a 12-model benchmarking pipeline.*
 - *Full-stack platform engineering — the fact that this is a deployable multi-tenant product with tests and containers, rather than a notebook, is itself a team capability claim.*
 - *Institutional context — Université de Batna 2 sits in an industrial region with direct proximity to exactly the asset-heavy sectors this product serves, and provides access to test-rig and validation infrastructure.*
 
@@ -59,7 +59,7 @@ Concrete, verifiable output rather than claims:
 | **15 passing backend tests** | Covering physics correctness (bearing-frequency formulas, imbalance→1×, misalignment→2×, impulsive-fault kurtosis), feature shapes, and API contracts including the sub-10s demo budget |
 | **Measured benchmark result** | Synthetic-only 0.909 accuracy vs real-only 0.773; hybrid 1.000 — reproducible via `POST /api/v1/validation/compare` |
 | **Sub-10-second live demo** | Full pipeline verified end-to-end at 1.89 s wall-clock (~55–80 ms server compute) |
-| **10 failure modes · 5 machine classes · 13 models** | Implemented and selectable from the dashboard |
+| **10 failure modes · 5 machine classes · 12 models** | Implemented and selectable from the dashboard (7 run without PyTorch) |
 | **Production-shaped platform** | Multi-tenant auth/roles, versioning, audit logs, REST + WebSocket, OpenAPI docs, Docker Compose |
 | **Demo resilience engineering** | WebGL fallback, mock-data fallback, graceful degradation of optional heavy dependencies — the demo survives hostile conditions |
 
@@ -114,7 +114,7 @@ Paste-ready for the team slide(s) of the pitch deck:
 > *Speaker note:* Do not read the names off the slide — the audience can read. Say what the **combination** makes possible: "One of us knows how machines fail and how to make a model learn it. One knows how to turn that into software that actually runs. One knows how to make the answer legible to the technician who has to act on it. That's why this is a working platform and not a research notebook." If the jury skews technical, add: the design role is why the diagnosis comes out as *what / why / do* instead of a confidence score.
 
 **Slide — Progress**
-> Built and verified: 10 failure modes · 5 machine classes · 13-model zoo · 15 passing tests · sub-10-second live demo · synthetic-only **0.909** vs real-only **0.773** vs hybrid **1.000**.
+> Built and verified: 10 failure modes · 5 machine classes · 12-model zoo · 15 passing tests · sub-10-second live demo · synthetic-only **0.909** vs real-only **0.773** vs hybrid **1.000**.
 >
 > *Speaker note:* This is the maturity slide. Lead with the benchmark table — it is the single most persuasive artifact the team has, because it is a measured result rather than a promise.
 

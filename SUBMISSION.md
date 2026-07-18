@@ -51,7 +51,7 @@ This document maps every required deliverable to its location, so the jury can n
 
 ### 3 · Team progress and project maturity
 
-- **Scope delivered** — 10 failure modes · 5 machine classes · 13-model zoo · multi-tenant SaaS scaffolding · REST + WebSocket API · 3D dashboard.
+- **Scope delivered** — 10 failure modes · 5 machine classes · 12-model zoo · multi-tenant SaaS scaffolding · REST + WebSocket API · 3D dashboard.
 - **Production-shaped**, not demo-shaped — auth, roles, projects, dataset/model versioning, experiment tracking, audit logs, Docker Compose, OpenAPI.
 - **Resilience engineering** — the demo survives WebGL absence, backend outage, and missing optional dependencies. These fallbacks exist because failure modes were found and fixed, which is itself evidence of process maturity.
 - **Honest about gaps** — see *Known limitations* below. → also `CONCEPT_NOTE.md` §5.1
@@ -99,7 +99,7 @@ Stated deliberately — these are the questions a rigorous jury should ask, and 
 2. **The validation sample is small.** The headline hybrid result is real and reproducible, but rests on 22 real samples. It needs broader benchmarking before being generalised.
 3. **No live industrial pilot yet.** All validation is against public benchmark data. Access to a real instrumented asset is our highest-value ask.
 4. **Deep-learning models need PyTorch.** The core install runs 7 classical and anomaly models; the 4 deep models and the autoencoder require the optional dependency set.
-5. **Cold-start timing is machine-dependent.** The <10-second demo promise holds on the *warm* path used in production (measured 1.89 s end-to-end, ~55–80 ms server compute). A genuinely cold first request — no warm-train completed — takes roughly 9–19 seconds depending on machine load, which is why the UI gates the demo behind a readiness indicator.
+5. **Cold-start timing is machine-dependent.** The <10-second demo promise holds comfortably on the *warm* path used in production — measured across runs at **1.9–4.4 s end-to-end and 55–173 ms server compute**, the variance coming from client-side chart rendering rather than inference. A genuinely cold first request, with no warm-train completed, takes roughly 9–19 seconds depending on machine load, which is why the UI gates the demo behind a readiness indicator. Warm-train itself measured 9.5 s on an idle machine.
 6. **Market figures are reasoned estimates**, framed in industry-analyst style and synthesised from public research patterns — not licensed third-party citations. Methodology and caveats are stated openly in `BUSINESS_MODEL.md` §1.
 
 ---
