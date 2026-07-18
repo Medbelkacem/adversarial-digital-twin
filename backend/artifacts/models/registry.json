@@ -1,0 +1,238 @@
+{
+  "models": {
+    "random_forest-v1-1a2b3c00": {
+      "id": "random_forest-v1-1a2b3c00",
+      "name": "random_forest",
+      "kind": "classifier",
+      "version": 1,
+      "accuracy": 0.9955,
+      "f1": 0.9955,
+      "size_kb": 1745.88,
+      "created_at": "2026-07-18T09:00:00.000000+00:00",
+      "run_id": "run-9a1fbae400",
+      "dataset_signature": "da0ffaaf751d0000",
+      "exported_formats": [
+        "onnx",
+        "pickle"
+      ],
+      "tags": [
+        "production"
+      ]
+    },
+    "transformer-v1-1a2b5aef": {
+      "id": "transformer-v1-1a2b5aef",
+      "name": "transformer",
+      "kind": "deep",
+      "version": 1,
+      "accuracy": 0.9884,
+      "f1": 0.9881,
+      "size_kb": 9214.3,
+      "created_at": "2026-07-17T10:13:01.000000+00:00",
+      "run_id": "run-9a1fbc7d19",
+      "dataset_signature": "da0ffaaf751d0083",
+      "exported_formats": [
+        "torchscript"
+      ],
+      "tags": [
+        "candidate"
+      ]
+    },
+    "mlp-v1-1a2b79de": {
+      "id": "mlp-v1-1a2b79de",
+      "name": "mlp",
+      "kind": "classifier",
+      "version": 1,
+      "accuracy": 0.9863,
+      "f1": 0.9861,
+      "size_kb": 254.12,
+      "created_at": "2026-07-17T11:26:02.000000+00:00",
+      "run_id": "run-9a1fbe1632",
+      "dataset_signature": "da0ffaaf751d0106",
+      "exported_formats": [
+        "onnx"
+      ],
+      "tags": []
+    },
+    "cnn-v1-1a2b98cd": {
+      "id": "cnn-v1-1a2b98cd",
+      "name": "cnn",
+      "kind": "deep",
+      "version": 1,
+      "accuracy": 0.9821,
+      "f1": 0.9818,
+      "size_kb": 3402.66,
+      "created_at": "2026-07-16T12:39:03.000000+00:00",
+      "run_id": "run-9a1fbfaf4b",
+      "dataset_signature": "da0ffaaf751d0189",
+      "exported_formats": [
+        "torchscript",
+        "onnx"
+      ],
+      "tags": [
+        "candidate"
+      ]
+    },
+    "tcn-v1-1a2bb7bc": {
+      "id": "tcn-v1-1a2bb7bc",
+      "name": "tcn",
+      "kind": "deep",
+      "version": 1,
+      "accuracy": 0.9794,
+      "f1": 0.979,
+      "size_kb": 3910.44,
+      "created_at": "2026-07-16T13:52:04.000000+00:00",
+      "run_id": "run-9a1fc14864",
+      "dataset_signature": "da0ffaaf751d020c",
+      "exported_formats": [],
+      "tags": []
+    },
+    "extra_trees-v1-1a2bd6ab": {
+      "id": "extra_trees-v1-1a2bd6ab",
+      "name": "extra_trees",
+      "kind": "classifier",
+      "version": 1,
+      "accuracy": 0.9941,
+      "f1": 0.994,
+      "size_kb": 2103.55,
+      "created_at": "2026-07-15T14:05:05.000000+00:00",
+      "run_id": "run-9a1fc2e17d",
+      "dataset_signature": "da0ffaaf751d028f",
+      "exported_formats": [
+        "pickle"
+      ],
+      "tags": []
+    },
+    "lstm-v1-1a2bf59a": {
+      "id": "lstm-v1-1a2bf59a",
+      "name": "lstm",
+      "kind": "deep",
+      "version": 1,
+      "accuracy": 0.9752,
+      "f1": 0.9748,
+      "size_kb": 4820.19,
+      "created_at": "2026-07-15T15:18:06.000000+00:00",
+      "run_id": "run-9a1fc47a96",
+      "dataset_signature": "da0ffaaf751d0312",
+      "exported_formats": [],
+      "tags": []
+    },
+    "gradient_boosting-v1-1a2c1489": {
+      "id": "gradient_boosting-v1-1a2c1489",
+      "name": "gradient_boosting",
+      "kind": "classifier",
+      "version": 1,
+      "accuracy": 0.9902,
+      "f1": 0.9901,
+      "size_kb": 902.31,
+      "created_at": "2026-07-14T16:31:07.000000+00:00",
+      "run_id": "run-9a1fc613af",
+      "dataset_signature": "da0ffaaf751d0395",
+      "exported_formats": [
+        "onnx"
+      ],
+      "tags": []
+    },
+    "isolation_forest-v1-1a2c3378": {
+      "id": "isolation_forest-v1-1a2c3378",
+      "name": "isolation_forest",
+      "kind": "anomaly",
+      "version": 1,
+      "accuracy": 0.9682,
+      "f1": 0.9834,
+      "size_kb": 611.07,
+      "created_at": "2026-07-13T09:44:08.000000+00:00",
+      "run_id": "run-9a1fc7acc8",
+      "dataset_signature": "da0ffaaf751d0418",
+      "exported_formats": [],
+      "tags": []
+    },
+    "one_class_svm-v1-1a2c5267": {
+      "id": "one_class_svm-v1-1a2c5267",
+      "name": "one_class_svm",
+      "kind": "anomaly",
+      "version": 1,
+      "accuracy": 0.9614,
+      "f1": 0.9801,
+      "size_kb": 118.44,
+      "created_at": "2026-07-12T10:57:09.000000+00:00",
+      "run_id": "run-9a1fc945e1",
+      "dataset_signature": "da0ffaaf751d049b",
+      "exported_formats": [],
+      "tags": []
+    },
+    "logistic_regression-v1-1a2c7156": {
+      "id": "logistic_regression-v1-1a2c7156",
+      "name": "logistic_regression",
+      "kind": "classifier",
+      "version": 1,
+      "accuracy": 0.9781,
+      "f1": 0.9779,
+      "size_kb": 7.46,
+      "created_at": "2026-07-11T11:10:00.000000+00:00",
+      "run_id": "run-9a1fcadefa",
+      "dataset_signature": "da0ffaaf751d051e",
+      "exported_formats": [
+        "onnx",
+        "pickle"
+      ],
+      "tags": []
+    },
+    "autoencoder-v1-1a2c9045": {
+      "id": "autoencoder-v1-1a2c9045",
+      "name": "autoencoder",
+      "kind": "autoencoder",
+      "version": 1,
+      "accuracy": 0.9553,
+      "f1": 0.9702,
+      "size_kb": 2604.88,
+      "created_at": "2026-07-10T12:23:01.000000+00:00",
+      "run_id": "run-9a1fcc7813",
+      "dataset_signature": "da0ffaaf751d05a1",
+      "exported_formats": [
+        "torchscript"
+      ],
+      "tags": []
+    }
+  },
+  "runs": {
+    "run-9a1fbae400": {
+      "run_id": "run-9a1fbae400",
+      "created_at": "2026-07-18T09:00:00.000000+00:00",
+      "n_samples": 120,
+      "models": [
+        "random_forest",
+        "transformer",
+        "mlp",
+        "cnn",
+        "tcn",
+        "extra_trees",
+        "lstm",
+        "gradient_boosting",
+        "isolation_forest",
+        "one_class_svm",
+        "logistic_regression",
+        "autoencoder"
+      ],
+      "best_model": "random_forest",
+      "summary": {
+        "best_accuracy": 0.9955,
+        "best_f1": 0.9955,
+        "n_models": 12
+      }
+    }
+  },
+  "versions": {
+    "random_forest": 1,
+    "transformer": 1,
+    "mlp": 1,
+    "cnn": 1,
+    "tcn": 1,
+    "extra_trees": 1,
+    "lstm": 1,
+    "gradient_boosting": 1,
+    "isolation_forest": 1,
+    "one_class_svm": 1,
+    "logistic_regression": 1,
+    "autoencoder": 1
+  }
+}

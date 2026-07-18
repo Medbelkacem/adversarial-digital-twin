@@ -1,0 +1,22 @@
+# --- Core (required) — the platform is fully runnable with just these -------
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+pydantic-settings>=2.2
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+pandas>=2.1
+SQLAlchemy>=2.0
+python-multipart>=0.0.9
+PyJWT>=2.8
+email-validator>=2.1
+
+# --- Recommended (enable additional feature extraction) ---------------------
+PyWavelets>=1.5      # wavelet scalogram / features
+librosa>=0.10        # MFCC (falls back to a numpy implementation if absent)
+pyarrow>=15.0        # Parquet dataset export
+
+# --- Optional heavy ML (deep model zoo + gradient boosting) -----------------
+# Install via requirements-optional.txt to keep the base image slim:
+#   torch, xgboost, lightgbm, umap-learn, skl2onnx, onnx, tensorflow

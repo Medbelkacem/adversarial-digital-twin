@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.db
+*.sqlite3
+
+# ML artifacts (generated at runtime) — but keep the curated model registry,
+# which the Models page reads on a fresh clone.
+artifacts/**
+!artifacts/**/
+!backend/artifacts/models/registry.json
+*.pkl
+*.onnx
+*.pt
+*.npz
+!**/.gitkeep
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+.turbo/
+npm-debug.log*
+yarn-error.log*
+
+# Env / secrets
+.env
+.env.local
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

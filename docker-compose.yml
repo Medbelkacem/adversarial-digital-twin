@@ -1,0 +1,77 @@
+# ============================================================================
+# Adversarial Digital Twin — full-stack orchestration
+#
+#   docker compose up --build
+#
+#   Frontend  ->  http://localhost:3000
+#   Backend   ->  http://localhost:8000   (Swagger UI at /docs)
+#
+# The backend defaults to SQLite so the stack runs out-of-the-box. Uncomment the
+# ADT_DATABASE_URL line under `backend` (and add psycopg2-binary to the image) to
+# switch to the bundled Postgres. Redis powers the Celery worker + live scaling.
+# ============================================================================
+services:
+  backend:
+    build: ./backend
+    container_name: adt-backend
+    ports:
+      - "8000:8000"
+    environment:
+      ADT_CORS_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
+      ADT_REDIS_URL: "redis://redis:6379/0"
+      # ADT_DATABASE_URL: "postgresql+psycopg2://adt:adt@db:5432/adt"
+      ADT_MODEL_DIR: "/app/artifacts/models"
+    volumes:
+      - adt-artifacts:/app/artifacts
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: adt-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: "http://localhost:8000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  worker:
+    build: ./backend
+    container_name: adt-worker
+    command: >
+      sh -c "pip install celery redis >/dev/null 2>&1;
+             celery -A app.worker.celery_app worker --loglevel=info --concurrency=2"
+    environment:
+      ADT_REDIS_URL: "redis://redis:6379/0"
+    volumes:
+      - adt-artifacts:/app/artifacts
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: adt-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: adt-db
+    environment:
+      POSTGRES_USER: adt
+      POSTGRES_PASSWORD: adt
+      POSTGRES_DB: adt
+    ports:
+      - "5432:5432"
+    volumes:
+      - adt-pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  adt-artifacts:
+  adt-pgdata:

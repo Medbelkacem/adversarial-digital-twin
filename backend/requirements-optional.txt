@@ -1,0 +1,18 @@
+# Optional heavy dependencies that unlock the full model zoo & exports.
+# Install with:  pip install -r requirements-optional.txt
+#
+# The application detects each of these at runtime and degrades gracefully when
+# they are absent (deep models report "skipped", ONNX export reports "install X").
+
+torch>=2.2            # CNN1D / LSTM / Transformer / TCN / AutoEncoder + TorchScript
+xgboost>=2.0          # XGBoost classifier
+lightgbm>=4.3         # LightGBM classifier
+umap-learn>=0.5       # UMAP latent embedding
+skl2onnx>=1.16        # ONNX export of scikit-learn models
+onnx>=1.15
+onnxruntime>=1.17     # ONNX inference validation
+# tensorflow>=2.15    # SavedModel export (large; uncomment if needed)
+
+# --- Async task queue / caching (for horizontal scaling) --------------------
+redis>=5.0
+celery>=5.3

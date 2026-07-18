@@ -1,0 +1,18 @@
+[project]
+name = "adversarial-digital-twin"
+version = "1.0.0"
+description = "Physics-based digital-twin platform generating synthetic failures to train predictive-maintenance AI."
+requires-python = ">=3.10"
+authors = [{ name = "Adversarial Digital Twin Team" }]
+readme = "../README.md"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.black]
+line-length = 100

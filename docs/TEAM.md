@@ -1,0 +1,129 @@
+# Team Presentation — Adversarial Digital Twin
+
+**Université de Batna 2** · Contact: m.laouar@univ-batna2.dz
+
+---
+
+> ⚠️ **FILL-IN REQUIRED BEFORE SUBMISSION**
+> Everything marked `[…]` must be completed by the team. Roles in §2 are a **proposal** based on the project's actual workstreams — reassign them freely. Nothing in this document has been invented on the team's behalf; the placeholders are deliberate.
+
+---
+
+## 1. The Team
+
+| Member | Role | Background | Contact |
+|---|---|---|---|
+| **Guezouli Aymen** | *[ROLE]* | *[Degree / speciality / relevant experience]* | *[email]* |
+| **Laouar Mounia** | *[ROLE]* | *[Degree / speciality / relevant experience]* | m.laouar@univ-batna2.dz |
+| **Chelihi Mohamed Belkacem** | *[ROLE]* | *[Degree / speciality / relevant experience]* | *[email]* |
+
+---
+
+## 2. Division of Work — proposed mapping
+
+The project decomposes cleanly into three workstreams that mirror its architecture. Assign each member to the stream matching their actual contribution:
+
+| Workstream | Scope | Codebase ownership | Owner |
+|---|---|---|---|
+| **A · Physics & Simulation** | Rotor dynamics, bearing kinematics, gear meshing, cavitation modelling; the 10 failure modes and their governing equations; domain randomisation; validation of fault-frequency correctness | `backend/app/twin/`, `backend/app/datagen/`, `backend/app/features/` | *[NAME]* |
+| **B · Machine Learning & Data** | The 13-model training zoo; feature engineering and train/inference parity; prognostics (RUL) and risk scoring; sim-to-real validation and the synthetic/real/hybrid benchmark; model export | `backend/app/ml/`, `backend/app/services/`, `scripts/` | *[NAME]* |
+| **C · Platform & Product** | FastAPI service layer, REST + WebSocket API, multi-tenant data model, auth/roles/audit; the Next.js + Three.js dashboard; demo resilience engineering; deployment and containerisation | `backend/app/api/`, `backend/app/db/`, `frontend/`, `docker-compose.yml` | *[NAME]* |
+
+**Shared across all three:** business modelling and market research, the jury demo choreography, documentation, and testing.
+
+> *Tip for the jury presentation:* whoever owns each stream should be the one who answers questions on it. Judges consistently reward a team that can each defend their own layer over one where a single person answers everything.
+
+---
+
+## 3. Why This Team
+
+*[PLACEHOLDER — 3–5 sentences. The strongest version of this section answers: what does this specific combination of people make possible that a random team of three engineers could not do? Draw on whichever of these are genuinely true for you:]*
+
+- *Reliability / maintenance engineering grounding — the team understands the industrial problem from the maintenance side, not just as an ML exercise. This is the credibility differentiator: most teams attacking predictive maintenance have ML skills but no feel for why failure data is actually missing.*
+- *Rotating-machinery and vibration-analysis knowledge — the physics in this project is textbook-correct because someone on the team knows the textbook.*
+- *Machine-learning and signal-processing capability — feature engineering across FFT, wavelet, MFCC and envelope domains, and a 13-model benchmarking pipeline.*
+- *Full-stack platform engineering — the fact that this is a deployable multi-tenant product with tests and containers, rather than a notebook, is itself a team capability claim.*
+- *Institutional context — Université de Batna 2 sits in an industrial region with direct proximity to exactly the asset-heavy sectors this product serves, and provides access to test-rig and validation infrastructure.*
+
+---
+
+## 4. What We Built — evidence of progress
+
+Concrete, verifiable output rather than claims:
+
+| Evidence | Detail |
+|---|---|
+| **Working end-to-end system** | Physics twin → synthetic data → feature extraction → model training → inference → explanation, fully wired |
+| **15 passing backend tests** | Covering physics correctness (bearing-frequency formulas, imbalance→1×, misalignment→2×, impulsive-fault kurtosis), feature shapes, and API contracts including the sub-10s demo budget |
+| **Measured benchmark result** | Synthetic-only 0.909 accuracy vs real-only 0.773; hybrid 1.000 — reproducible via `POST /api/v1/validation/compare` |
+| **Sub-10-second live demo** | Full pipeline verified end-to-end at 1.89 s wall-clock (~55–80 ms server compute) |
+| **10 failure modes · 5 machine classes · 13 models** | Implemented and selectable from the dashboard |
+| **Production-shaped platform** | Multi-tenant auth/roles, versioning, audit logs, REST + WebSocket, OpenAPI docs, Docker Compose |
+| **Demo resilience engineering** | WebGL fallback, mock-data fallback, graceful degradation of optional heavy dependencies — the demo survives hostile conditions |
+
+---
+
+## 5. How We Worked
+
+*[PLACEHOLDER — brief, honest description of the team's process. Useful things to mention if true: how work was split, cadence of collaboration, tools used (Git, issue tracking), how technical decisions were made, how you handled disagreement or blockers. Judges evaluating "team progress and project maturity" are looking for evidence of a functioning working process, not just a finished artifact.]*
+
+---
+
+## 6. What We Learned
+
+*[PLACEHOLDER — 3–4 genuine lessons. This section is disproportionately valuable with juries because it signals maturity and self-awareness. Strong material to draw from:]*
+
+- *A hard technical lesson — e.g. what it took to make train/inference feature ordering consistent, or getting fault frequencies to actually appear where the physics predicted.*
+- *A lesson about scope — what was cut and why.*
+- *A lesson about the problem itself — what changed in the team's understanding of the industrial reality between starting and finishing.*
+- *A lesson about demo robustness — building fallbacks for WebGL and backend outage came from a real failure, and that instinct is worth naming.*
+
+---
+
+## 7. Roles We Need to Fill
+
+Honest about gaps — a team that knows what it lacks reads as more credible than one claiming completeness:
+
+| Gap | Why it matters | Plan |
+|---|---|---|
+| **Industrial GTM / sales** | None of the current team is a commercial operator. Enterprise industrial sales cycles are 6–9 months and relationship-driven. | First commercial hire post-funding; interim mitigation is the OEM channel strategy and design-partner motion, which are technically-led |
+| **Certified vibration analyst (ISO 18436 Cat. III+)** | External validation of fault-signature correctness converts our physics claims from self-asserted to independently verified | Advisory relationship sought; university and industry contacts are the likely route |
+| **DevOps / SRE** | Multi-tenant SaaS at production scale needs operational maturity the current team has not had to build | Hire alongside first Enterprise contract |
+| **Domain-adaptation ML researcher** | The full adversarial domain-realism loop (§2.1 of the concept note) is the deepest remaining technical work | Research collaboration with the university is the natural first step |
+
+---
+
+## 8. Advisors & Support
+
+*[PLACEHOLDER — list any supervising professors, industrial contacts, incubator or institutional support. If there are none yet, state that honestly and describe who you are seeking — an unfilled advisory slot with a clear target is more credible than an empty section.]*
+
+---
+
+## 9. Team Slides — content for the deck
+
+Paste-ready for the team slide(s) of the pitch deck:
+
+**Slide — The Team**
+> Three engineers from Université de Batna 2 combining **reliability engineering**, **machine learning**, and **platform engineering**.
+> - **Guezouli Aymen** — *[role]*
+> - **Laouar Mounia** — *[role]*
+> - **Chelihi Mohamed Belkacem** — *[role]*
+>
+> *Speaker note:* Do not read the names off the slide — the audience can read. Instead say what the **combination** makes possible: "One of us knows why bearings fail, one knows how to make a model learn it, one knows how to ship it as a product. That's why this exists as a working platform and not a research notebook."
+
+**Slide — Progress**
+> Built and verified: 10 failure modes · 5 machine classes · 13-model zoo · 15 passing tests · sub-10-second live demo · synthetic-only **0.909** vs real-only **0.773** vs hybrid **1.000**.
+>
+> *Speaker note:* This is the maturity slide. Lead with the benchmark table — it is the single most persuasive artifact the team has, because it is a measured result rather than a promise.
+
+---
+
+### Pre-submission checklist
+
+- [ ] Every `[…]` placeholder replaced
+- [ ] Roles in §1 and §2 agreed and consistent with the deck
+- [ ] Contact emails added for all three members
+- [ ] §3 "Why This Team" written in the team's own words
+- [ ] §5 and §6 completed — these are the sections juries use to assess maturity
+- [ ] §8 advisors listed or the gap stated honestly
+- [ ] Names spelled and ordered as the team wishes them to appear publicly
